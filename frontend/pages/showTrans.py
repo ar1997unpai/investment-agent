@@ -19,7 +19,7 @@ with allTrans_col:
     st.title("All Withdrawal Transactions")
     try:
         # Fetch data from FastAPI
-        url = "http://localhost:8000/transaction/showAll"
+        url = "https://investment-agent.onrender.com/transaction/showAll"
         data = requests.get(url).json()
 
         # Convert to DataFrame

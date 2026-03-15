@@ -46,7 +46,7 @@ with col1:
 
         try:
             response = requests.post(
-                "http://127.0.0.1:8000/transaction/add",
+                "https://investment-agent.onrender.com/transaction/add",
                 json=payload
             )
 
