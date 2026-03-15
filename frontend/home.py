@@ -11,8 +11,8 @@ import streamlit as st
 # # LOGIN CONFIG
 # # ---------------------------
 # load_dotenv()
-USERNAME = st.secrets("APP_USERNAME")
-PASSWORD = st.secrets("APP_PASSWORD")
+USERNAME = st.secrets["APP_USERNAME"]
+PASSWORD = st.secrets["APP_PASSWORD"]
 
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
