@@ -1,5 +1,6 @@
 import streamlit as st
-
+from dotenv import load_dotenv
+import os
 # st.set_page_config(page_title="Agentic RAG System", layout="wide")
 
 # st.title(" Agentic RAG System")
@@ -9,9 +10,9 @@ import streamlit as st
 # ---------------------------
 # LOGIN CONFIG
 # ---------------------------
-
-USERNAME = "admin"
-PASSWORD = "invest123"
+load_dotenv()
+USERNAME = os.getenv("APP_USERNAME")
+PASSWORD = os.getenv("APP_PASSWORD")
 
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
