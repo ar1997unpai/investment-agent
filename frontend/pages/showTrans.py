@@ -5,7 +5,7 @@ import pandas as pd
 st.set_page_config(page_title="Investment Returns", layout="wide")
 
 # -------- API CONFIG --------
-API_URL = "https://investment-agent.onrender.com/transaction/showAll"
+API_URL = "https://investment-agent-n7eg.onrender.com/transaction/showAll"
 
 # -------- HEADER --------
 st.title("📈 Investment Returns")
