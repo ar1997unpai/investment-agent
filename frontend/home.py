@@ -1,6 +1,6 @@
 import streamlit as st
-# from dotenv import load_dotenv
-# import os
+import os
+from dotenv import load_dotenv
 # # st.set_page_config(page_title="Agentic RAG System", layout="wide")
 
 # # st.title(" Agentic RAG System")
@@ -10,9 +10,9 @@ import streamlit as st
 # # ---------------------------
 # # LOGIN CONFIG
 # # ---------------------------
-# load_dotenv()
-USERNAME = st.secrets["APP_USERNAME"]
-PASSWORD = st.secrets["APP_PASSWORD"]
+load_dotenv()
+USERNAME = os.getenv("APP_USERNAME") or st.secrets["APP_USERNAME"]
+PASSWORD = os.getenv("APP_PASSWORD") or st.secrets["APP_PASSWORD"]
 
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False

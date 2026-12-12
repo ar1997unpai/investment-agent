@@ -1,6 +1,11 @@
+import os
 import streamlit as st
 import requests
 from datetime import date
+from dotenv import load_dotenv
+
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 st.title("Add Transactions.")
 st.write("These are the amounts receieved from the investments. ")
@@ -46,7 +51,7 @@ with col1:
 
         try:
             response = requests.post(
-                "https://investment-agent-n7eg.onrender.com/transaction/add",
+                f"{API_BASE_URL}/transaction/add",
                 json=payload
             )
 

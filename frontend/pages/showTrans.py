@@ -1,15 +1,20 @@
+import os
 import streamlit as st
 import requests
 import pandas as pd
+from dotenv import load_dotenv
+
+load_dotenv()
+API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 st.set_page_config(page_title="Investment Returns", layout="wide")
 
 # -------- API CONFIG --------
-API_URL = "https://investment-agent-n7eg.onrender.com/transaction/showAll"
+API_URL = f"{API_BASE_URL}/transaction/showAll"
 
 # -------- HEADER --------
 st.title("📈 Investment Returns")
-st.caption("Backend hosted on Render (first request may take ~30 seconds)")
+st.caption("Backend connected to MongoDB")
 st.divider()
 
 
@@ -27,7 +32,7 @@ def fetch_transactions():
         return data
 
     except requests.exceptions.Timeout:
-        st.error("Backend took too long to respond (Render cold start). Try refreshing.")
+        st.error("Backend took too long to respond. Check that the backend is running and try again.")
         return None
 
     except requests.exceptions.ConnectionError:
